@@ -42,7 +42,7 @@ check)
 	[ "$(cat "$stamp" 2>/dev/null)" = "$hash" ] && exit 0
 	cat >&2 <<MSG
 Blocked: the $skill skill hasn't passed on these changes. Run it and fix what it
-finds; it records a pass with \`~/.claude/bin/verify-gate stamp $skill\`. If the
+finds; it records a pass with \`~/.claude/scripts/verify-gate stamp $skill\`. If the
 user has told you to commit without it, run that command yourself first.
 MSG
 	exit 2

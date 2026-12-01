@@ -12,23 +12,23 @@ My Claude Code setup. The layout matches `~/.claude`.
 | `skills/unslop/` | on demand, or by Claude before it posts text | `~/.claude/skills/unslop` |
 | `references/google-go/` | read by Claude when `go.md` points there | none |
 
-`skills/bitly-verify/` is work-only and gitignored.
+`references/` (Google's Go guide, fetched from google/styleguide) are gitignored.
 
 ## Commit gate
 
-`bin/verify-gate` blocks Claude's `git commit` until a verify skill has passed on the current changes. Each skill records its pass when it ends; any later edit needs a new pass. Add the hook to `~/.claude/settings.json`, and add one with `bitly-verify` to the bitly repo's `.claude/settings.local.json`:
+`scripts/verify-gate` blocks Claude's `git commit` until a verify skill has passed on the current changes. Each skill records its pass when it ends; any later edit needs a new pass. Add the hook to `~/.claude/settings.json`, and add one with `bitly-verify` to the bitly repo's `.claude/settings.local.json`:
 
 ```json
 "hooks": {
   "PreToolUse": [{
     "matcher": "Bash",
     "hooks": [{"type": "command", "if": "Bash(git commit*)",
-               "command": "$HOME/.claude/bin/verify-gate check go-verify"}]
+               "command": "$HOME/.claude/scripts/verify-gate check go-verify"}]
   }]
 }
 ```
 
-`bin/base-branch` prints the branch a repo merges into. Set it once per repo with `git config claude.base <remote>/<branch>`.
+`scripts/base-branch` prints the branch a repo merges into. Set it once per repo with `git config claude.base <remote>/<branch>`.
 
 ## Install
 
@@ -36,7 +36,7 @@ My Claude Code setup. The layout matches `~/.claude`.
 R=~/src/github.com/zainkai/dotclaude
 ln -s $R/CLAUDE.md ~/.claude/CLAUDE.md
 ln -s $R/rules ~/.claude/rules
-ln -s $R/bin ~/.claude/bin
+ln -s $R/scripts ~/.claude/scripts
 ln -s $R/skills/handoff ~/.claude/skills/handoff
 ln -s $R/skills/go-verify ~/.claude/skills/go-verify
 ln -s $R/skills/unslop ~/.claude/skills/unslop

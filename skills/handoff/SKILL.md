@@ -2,7 +2,7 @@
 name: handoff
 description: Writes or updates the handoff_<ticket>.md file with the branch, PR and conversation context, so a fresh agent can pick up the work cold. Use when Jira ticket work has no handoff file yet, or when the user asks for a handoff.
 argument-hint: "[optional notes or focus for the next agent]"
-allowed-tools: Bash(~/.claude/bin/base-branch), Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash(git merge-base:*), Bash(git rev-parse:*), Bash(git branch:*), Bash(gh pr view:*), Read, Write
+allowed-tools: Bash(~/.claude/scripts/base-branch), Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash(git merge-base:*), Bash(git rev-parse:*), Bash(git branch:*), Bash(gh pr view:*), Read, Write
 ---
 # Handoff
 
@@ -14,13 +14,13 @@ Extra notes from the user (fold these in and give them priority): $ARGUMENTS
 
 Branch: !`git rev-parse --abbrev-ref HEAD`
 
-Base: !`~/.claude/bin/base-branch`
+Base: !`~/.claude/scripts/base-branch`
 
 Commits on this branch vs the base:
-!`git log --oneline "$(git merge-base HEAD "$(~/.claude/bin/base-branch)")"..HEAD`
+!`git log --oneline "$(git merge-base HEAD "$(~/.claude/scripts/base-branch)")"..HEAD`
 
 Files changed vs the base:
-!`git diff --stat "$(git merge-base HEAD "$(~/.claude/bin/base-branch)")"`
+!`git diff --stat "$(git merge-base HEAD "$(~/.claude/scripts/base-branch)")"`
 
 Working tree:
 !`git status --short`
