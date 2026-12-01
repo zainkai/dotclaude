@@ -10,6 +10,8 @@ My Claude Code setup. The layout matches `~/.claude`.
 | `skills/handoff/` | on demand, or by Claude on Jira ticket work | `~/.claude/skills/handoff` |
 | `skills/go-verify/` | on demand, or by Claude after it writes Go | `~/.claude/skills/go-verify` |
 | `skills/unslop/` | on demand, or by Claude before it posts text | `~/.claude/skills/unslop` |
+| `skills/wait-what/` | only when I type `/wait-what` | `~/.claude/skills/wait-what` |
+| `skills/let-me-take-the-wheel/` | only when I type `/let-me-take-the-wheel` | `~/.claude/skills/let-me-take-the-wheel` |
 | `references/google-go/` | read by Claude when `go.md` points there | none |
 
 `references/` (Google's Go guide, fetched from google/styleguide) are gitignored.
@@ -48,4 +50,6 @@ ln -s $R/scripts ~/.claude/scripts
 ln -s $R/skills/handoff ~/.claude/skills/handoff
 ln -s $R/skills/go-verify ~/.claude/skills/go-verify
 ln -s $R/skills/unslop ~/.claude/skills/unslop
+ln -s $R/skills/wait-what ~/.claude/skills/wait-what
+ln -s $R/skills/let-me-take-the-wheel ~/.claude/skills/let-me-take-the-wheel
 ```
