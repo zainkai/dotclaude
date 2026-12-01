@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Shows the model name and the session's total cost, e.g. "Opus 5.5 | $0.42".
+input=$(cat)
+model=$(jq -r '.model.display_name // "?"' <<<"$input")
+cost=$(jq -r '.cost.total_cost_usd // 0' <<<"$input")
+printf '%s | $%.2f' "$model" "$cost"

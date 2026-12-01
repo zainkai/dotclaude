@@ -30,6 +30,14 @@ My Claude Code setup. The layout matches `~/.claude`.
 
 `scripts/base-branch` prints the branch a repo merges into. Set it once per repo with `git config claude.base <remote>/<branch>`.
 
+## Status line
+
+`scripts/statusline` shows the model and the session's total cost, such as `Opus 5.5 | $0.42`. It needs `jq`. Add to `~/.claude/settings.json`:
+
+```json
+"statusLine": {"type": "command", "command": "$HOME/.claude/scripts/statusline"}
+```
+
 ## Install
 
 ```sh
