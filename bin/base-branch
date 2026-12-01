@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Prints the ref the current branch merges into, such as bitly/master.
+# Set it once per repo with: git config claude.base <remote>/<branch>
+git config --get claude.base 2>/dev/null && exit 0
+git symbolic-ref -q --short refs/remotes/origin/HEAD 2>/dev/null && exit 0
+for b in main master; do
+	git rev-parse -q --verify "refs/heads/$b" >/dev/null 2>&1 && { echo "$b"; exit 0; }
+done
+echo "base-branch: no base found. Set one with: git config claude.base <remote>/<branch>" >&2
+exit 1

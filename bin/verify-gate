@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# Records which verify skills have passed on the current changes, and blocks
+# git commit until they have.
+#
+#   verify-gate stamp <skill>   record that <skill> passed on the current changes
+#   verify-gate check <skill>   PreToolUse hook: exit 2 if <skill> hasn't passed on them
+#
+# go-verify covers .go files. Any other skill covers every changed file except
+# Markdown, so notes and handoff files don't count.
+set -euo pipefail
+
+mode=${1:?usage: verify-gate stamp|check <skill>}
+skill=${2:?usage: verify-gate stamp|check <skill>}
+
+if [ "$mode" = check ]; then
+	cwd=$(jq -r '.cwd // empty')
+	[ -n "$cwd" ] && cd "$cwd"
+fi
+git rev-parse --git-dir >/dev/null 2>&1 || exit 0
+cd "$(git rev-parse --show-toplevel)"
+
+case $skill in
+go-verify) specs=('*.go') ;;
+*) specs=('.' ':(exclude)*.md') ;;
+esac
+
+files=$({ git diff HEAD --name-only -- "${specs[@]}"; git ls-files --others --exclude-standard -- "${specs[@]}"; } | sort -u)
+hash=$(while read -r f; do
+	[ -z "$f" ] && continue
+	if [ -e "$f" ]; then echo "$f $(git hash-object "$f")"; else echo "$f deleted"; fi
+done <<<"$files" | git hash-object --stdin)
+stamp="$(git rev-parse --absolute-git-dir)/claude-verify/$skill"
+
+case $mode in
+stamp)
+	mkdir -p "$(dirname "$stamp")"
+	echo "$hash" >"$stamp"
+	echo "verify-gate: recorded a $skill pass on the current changes"
+	;;
+check)
+	[ -z "$files" ] && exit 0
+	[ "$(cat "$stamp" 2>/dev/null)" = "$hash" ] && exit 0
+	cat >&2 <<MSG
+Blocked: the $skill skill hasn't passed on these changes. Run it and fix what it
+finds; it records a pass with \`~/.claude/bin/verify-gate stamp $skill\`. If the
+user has told you to commit without it, run that command yourself first.
+MSG
+	exit 2
+	;;
+*)
+	echo "verify-gate: unknown mode $mode" >&2
+	exit 1
+	;;
+esac
