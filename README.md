@@ -10,8 +10,12 @@ My Claude Code setup. The layout matches `~/.claude`.
 | `skills/handoff/` | on demand, or by Claude on Jira ticket work | `~/.claude/skills/handoff` |
 | `skills/go-verify/` | on demand, or by Claude after it writes Go | `~/.claude/skills/go-verify` |
 | `skills/unslop/` | on demand, or by Claude before it posts text | `~/.claude/skills/unslop` |
+| `skills/pr-comments/` | on demand, or by Claude when asked to go through PR comments | `~/.claude/skills/pr-comments` |
 | `skills/wait-what/` | only when I type `/wait-what` | `~/.claude/skills/wait-what` |
 | `skills/let-me-take-the-wheel/` | only when I type `/let-me-take-the-wheel` | `~/.claude/skills/let-me-take-the-wheel` |
+| `skills/mine-chats/` | only when I type `/mine-chats` | `~/.claude/skills/mine-chats` |
+| `skills/manual-qa/`, `skills/run-local/`, `skills/pr-description/` | on demand, or by Claude | not linked: I use Bitly versions; copy or link to use |
+| `skills/sync-branch/` | only when I type `/sync-branch` | not linked: I use a Bitly version; copy or link to use |
 | `references/google-go/` | read by Claude when `go.md` points there | none |
 
 `references/` (Google's Go guide, fetched from google/styleguide) are gitignored.
@@ -30,7 +34,9 @@ My Claude Code setup. The layout matches `~/.claude`.
 }
 ```
 
-`scripts/base-branch` prints the branch a repo merges into. Set it once per repo with `git config claude.base <remote>/<branch>`.
+The `if` also matches commands Claude Code can't parse, such as heredocs, `$(...)`, `${...}` and `export`. The script skips any command without `git commit`.
+
+`scripts/base-branch` prints the branch a repo merges into. Set it once per repo with `git config claude.base <remote>/<branch>`. `scripts/branch-pr` prints the current branch's PR in that base's repo.
 
 ## Status line
 
@@ -50,6 +56,8 @@ ln -s $R/scripts ~/.claude/scripts
 ln -s $R/skills/handoff ~/.claude/skills/handoff
 ln -s $R/skills/go-verify ~/.claude/skills/go-verify
 ln -s $R/skills/unslop ~/.claude/skills/unslop
+ln -s $R/skills/pr-comments ~/.claude/skills/pr-comments
 ln -s $R/skills/wait-what ~/.claude/skills/wait-what
 ln -s $R/skills/let-me-take-the-wheel ~/.claude/skills/let-me-take-the-wheel
+ln -s $R/skills/mine-chats ~/.claude/skills/mine-chats
 ```

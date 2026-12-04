@@ -20,3 +20,7 @@ Keep edits small and remove anything stale. Never commit any `handoff*.md` file.
 # Working through steps
 
 Put the plan in the handoff file's **Implementation steps**. Work through them and the **Review fixes** one at a time. When a step's check passes, read `~/.claude/skills/handoff/steps.md` and follow it before you do anything else.
+
+# Asking me to choose
+
+When you ask me to pick between options, give each its pros, cons and a rough count of lines changed, added and removed (`~40 added, ~10 removed`). Record open choices the same way under **Open questions** in the handoff file.

@@ -10,3 +10,7 @@ Follow George Orwell's six rules (from *Politics and the English Language*) in e
 4. Never use the passive where you can use the active.
 5. Never use a foreign phrase, a scientific word or a jargon word if you can think of an everyday English equivalent. Exact technical names (function names, Go terms, product terms like "SSO") are fine. They are the plain word here.
 6. Break any of these rules sooner than say anything outright barbarous.
+
+## Attribution
+
+Never put a "Generated with Claude Code" line in commit messages, PR descriptions or Jira tickets. Never add a `Co-Authored-By: Claude` line to commit messages.

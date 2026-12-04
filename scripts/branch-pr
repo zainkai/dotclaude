@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Prints this branch's PR in the repo the branch merges into, as JSON with the
+# given gh fields (default number,url) plus "repo" (owner/name).
+fields=${1:-number,url}
+base=$(~/.claude/scripts/base-branch) || exit 1
+remote=${base%%/*}
+[ "$remote" = "$base" ] && remote=origin
+repo=$(git remote get-url "$remote" | sed -E 's#\.git$##; s#.*[:/]([^/]+/[^/]+)$#\1#')
+gh pr list -R "$repo" --head "$(git rev-parse --abbrev-ref HEAD)" --json "$fields" \
+	--jq "if length > 0 then .[0] + {repo: \"$repo\"} else \"no PR found for this branch\" end"

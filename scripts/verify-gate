@@ -13,7 +13,12 @@ mode=${1:?usage: verify-gate stamp|check <skill>}
 skill=${2:?usage: verify-gate stamp|check <skill>}
 
 if [ "$mode" = check ]; then
-	cwd=$(jq -r '.cwd // empty')
+	input=$(cat)
+	# The hook's "if: Bash(git commit*)" also fires on commands it can't parse
+	# (heredocs, $(...), ${...}, export), so check for git commit here.
+	cmd=$(jq -r '.tool_input.command // empty' <<<"$input")
+	grep -Eq '(^|[^[:alnum:]_-])git([[:space:]][^;&|]*)?[[:space:]]commit([[:space:]]|$)' <<<"$cmd" || exit 0
+	cwd=$(jq -r '.cwd // empty' <<<"$input")
 	[ -n "$cwd" ] && cd "$cwd"
 fi
 git rev-parse --git-dir >/dev/null 2>&1 || exit 0

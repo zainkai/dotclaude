@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Print a short digest of Claude Code transcripts: the user's prompts, the
+assistant text just before each one, skill calls, rejected tool calls and
+interrupts. Usage: digest [days=30] [project-substring]"""
+import glob, json, os, re, sys, time
+
+days = int(sys.argv[1]) if len(sys.argv) > 1 else 30
+proj = sys.argv[2] if len(sys.argv) > 2 else ""
+cutoff = time.time() - days * 86400
+SKIP = ("<local-command-caveat>", "<local-command-stdout>", "Base directory for this skill",
+        "<command-name>/clear", "<command-name>/compact", "<command-name>/exit",
+        "<command-name>/login", "Caveat:", "<task-notification>", "<system-reminder>")
+
+
+def clip(s, n):
+    s = re.sub(r"\s+", " ", s).strip()
+    return s if len(s) <= n else s[:n] + " [...]"
+
+
+def text_of(content):
+    if isinstance(content, str):
+        return content
+    return "\n".join(c.get("text", "") for c in content if c.get("type") == "text")
+
+
+files = glob.glob(os.path.expanduser("~/.claude/projects/*/*.jsonl"))
+files = [f for f in files if proj in f and os.path.getmtime(f) >= cutoff]
+for path in sorted(files, key=os.path.getmtime):
+    out, title, last_ai, start = [], "", "", ""
+    for line in open(path, errors="replace"):
+        try:
+            e = json.loads(line)
+        except ValueError:
+            continue
+        t = e.get("type")
+        if t == "ai-title":
+            title = e.get("aiTitle") or e.get("title") or title
+        if t not in ("user", "assistant") or e.get("isSidechain"):
+            continue
+        start = start or e.get("timestamp", "")[:10]
+        content = e.get("message", {}).get("content", "")
+        if t == "assistant":
+            for c in content if isinstance(content, list) else []:
+                if c.get("type") == "text" and c["text"].strip():
+                    last_ai = c["text"]
+                elif c.get("type") == "tool_use" and c.get("name") == "Skill":
+                    out.append(f"  [skill call: {c['input'].get('skill')} {clip(str(c['input'].get('args') or ''), 120)}]")
+            continue
+        if e.get("isMeta"):
+            continue
+        if isinstance(content, list):
+            for c in content:
+                if c.get("type") == "tool_result":
+                    r = c.get("content")
+                    r = text_of(r) if isinstance(r, list) else str(r or "")
+                    if r.startswith("The user doesn't want to proceed"):
+                        reason = r.split("the user said:", 1)[1] if "the user said:" in r else ""
+                        out.append(f"  [rejected tool call] {clip(reason, 400)}")
+        msg = text_of(content).strip()
+        if not msg or msg.startswith(SKIP):
+            continue
+        if msg.startswith("[Request interrupted"):
+            out.append("  [user interrupted]")
+            continue
+        m = re.search(r"<command-name>(/[^<]+)</command-name>", msg)
+        if m:
+            a = re.search(r"<command-args>(.*?)</command-args>", msg, re.S)
+            msg = f"{m.group(1)} {a.group(1) if a else ''}".strip()
+        if last_ai:
+            out.append(f"  ai: {clip(last_ai, 300)}")
+            last_ai = ""
+        out.append(f"> {clip(msg, 800)}")
+    if out:
+        print(f"\n## {start} {os.path.basename(path)[:8]} {title}")
+        print("\n".join(out))
