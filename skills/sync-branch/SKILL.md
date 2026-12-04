@@ -2,7 +2,6 @@
 name: sync-branch
 description: Rebases the branch onto its base, drops merged commits, resolves conflicts for review, squashes if asked, verifies, and pushes with --force-with-lease.
 argument-hint: "[squash]"
-disable-model-invocation: true
 ---
 
 # Sync the branch with its base
@@ -30,5 +29,5 @@ Working tree:
 4. At each conflict, stop. Read both sides, resolve it, and show the user the resolution with the reason. Wait for their review, then `git add` the files and run `GIT_EDITOR=true git rebase --continue`. Never use `-i`, and never skip a commit without asking.
 5. If the arguments say `squash`, or the user asks, squash the branch into one commit: `git reset --soft <base>`, then commit with the first branch commit's message.
 6. Run the verify skills the project requires before a commit (such as `go-verify`). Fix what they find; ask before you commit a fix.
-7. Show `git log --oneline <base>..HEAD` and ask before you push. Push only with `git push --force-with-lease <remote> HEAD:<branch>`, using the upstream's remote and branch. Never use `--force`.
+7. Show `git log --oneline <base>..HEAD`, then push without asking. Push only with `git push --force-with-lease <remote> HEAD:<branch>`, using the upstream's remote and branch. Never use `--force`.
 8. Offer to run `pr-description`, since the diff may have changed.

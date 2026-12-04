@@ -2,7 +2,6 @@
 name: mine-chats
 description: "Reads my past Claude Code chats and suggests changes to my dotclaude skills, or new skills."
 argument-hint: "[days to look back; default 30] [project path substring]"
-disable-model-invocation: true
 context: fork
 ---
 

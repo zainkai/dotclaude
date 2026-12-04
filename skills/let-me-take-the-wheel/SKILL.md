@@ -2,7 +2,6 @@
 name: let-me-take-the-wheel
 description: "I write the code for one handoff step: pick a step at random by difficulty, give me the bullets and boilerplate, then review my work."
 argument-hint: "easy | medium | hard | review"
-disable-model-invocation: true
 allowed-tools: Bash(shuf:*), Bash(git status:*), Bash(git diff:*), Bash(git rev-parse:*), Read, Edit, Write
 ---
 
