@@ -1,6 +1,14 @@
 #!/usr/bin/env bash
-# Shows the model name and the session's total cost, e.g. "Opus 5.5 | $0.42".
+# Shows the model, git branch, context used, lines changed and session cost,
+# e.g. "Opus 5.5 | main | 42% ctx | +120 -34 | $0.42".
 input=$(cat)
 model=$(jq -r '.model.display_name // "?"' <<<"$input")
+dir=$(jq -r '.workspace.current_dir // .cwd // "."' <<<"$input")
+# used_percentage is null until the first reply.
+ctx=$(jq -r '.context_window.used_percentage // 0' <<<"$input")
+added=$(jq -r '.cost.total_lines_added // 0' <<<"$input")
+removed=$(jq -r '.cost.total_lines_removed // 0' <<<"$input")
 cost=$(jq -r '.cost.total_cost_usd // 0' <<<"$input")
-printf '%s | $%.2f' "$model" "$cost"
+branch=$(git -C "$dir" branch --show-current 2>/dev/null)
+printf '%s | %s%.0f%% ctx | +%s -%s | $%.2f' \
+	"$model" "${branch:+$branch | }" "$ctx" "$added" "$removed" "$cost"
