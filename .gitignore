@@ -1,6 +1,8 @@
-# Bitly-internal skills: kept here, never pushed (this repo is public)
+# Bitly-internal skills and rules: kept here, never pushed (this repo is public)
 skills/bitly-*/
+rules/bitly-*
 references/
+projects/
 
 # Python
 *.pyc

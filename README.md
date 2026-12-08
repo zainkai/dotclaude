@@ -7,6 +7,7 @@ My Claude Code setup. The layout matches `~/.claude`.
 | `CLAUDE.md` | every session | `~/.claude/CLAUDE.md` |
 | `rules/handoff.md`, `rules/coding-guidelines.md` | every session | `~/.claude/rules/` |
 | `rules/go.md` | when Claude touches a `.go` file | `~/.claude/rules/` |
+| `rules/bitly-*.md` | every session; Bitly-only, gitignored | `~/.claude/rules/` |
 | `skills/handoff/` | on demand, or by Claude on Jira ticket work | `~/.claude/skills/handoff` |
 | `skills/go-verify/` | on demand, or by Claude after it writes Go | `~/.claude/skills/go-verify` |
 | `skills/unslop/` | on demand, or by Claude before it posts text | `~/.claude/skills/unslop` |
