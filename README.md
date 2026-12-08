@@ -17,6 +17,7 @@ My Claude Code setup. The layout matches `~/.claude`.
 | `skills/mine-chats/` | only when I type `/mine-chats` | `~/.claude/skills/mine-chats` |
 | `skills/manual-qa/`, `skills/run-local/`, `skills/pr-description/` | on demand, or by Claude | not linked: I use Bitly versions; copy or link to use |
 | `skills/sync-branch/` | only when I type `/sync-branch` | not linked: I use a Bitly version; copy or link to use |
+| `skills/refute/` | work in progress | not linked yet |
 | `references/google-go/` | read by Claude when `go.md` points there | none |
 
 `references/` (Google's Go guide, fetched from google/styleguide) are gitignored.
