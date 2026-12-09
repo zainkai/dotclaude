@@ -2,12 +2,12 @@
 name: refute
 description: "WORK IN PROGRESS. A fresh subagent tries to break a code change against its requirement. Only findings it can reproduce survive. Use after a change that can alter runtime behavior, before reporting it done, and when asked to refute, break or stress a change."
 argument-hint: "[requirement or ticket, optional]"
+disable-model-invocation: true
 ---
 
 # Refute the current change
 
-> **Work in progress.** Not linked into `~/.claude/skills` yet. Read the open
-> questions at the end before relying on it.
+> **Work in progress.** Read the open questions at the end before relying on it.
 
 Author and reviewer share a blind spot. A fresh agent told to break a change
 finds what a review misses. It tests the change against the requirement and
