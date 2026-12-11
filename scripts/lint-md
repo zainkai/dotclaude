@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Lints this repo's Markdown files with the rules in .markdownlint-cli2.jsonc.
+# Pass --fix to fix what the linter can.
+cd "$(dirname "$0")/.." && exec npx -y markdownlint-cli2@0.24.2 "$@"

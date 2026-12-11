@@ -89,6 +89,7 @@ curl -s "$API/<path>?..."
 ````
 
 Rules:
+
 - Keep the template's shape. No checkboxes, numbers, pass/fail functions or Cleanup section. The plan goes in the PR's Manual QA section as is.
 - Never tell the tester to run unit tests or other code checks (`go test`, `pytest`, lint): CI runs them, and manual QA covers only what a person checks against running services.
 - Start every service the plan needs with one call of the project's run command, not one call per service.

@@ -1,0 +1,15 @@
+{
+  // Lint only files this repo tracks; the Bitly files are gitignored.
+  "gitignore": true,
+  "globs": ["**/*.md"],
+  "config": {
+    // Prose files keep each paragraph on one line.
+    "MD013": false,
+    // Go examples in code blocks use tabs.
+    "MD010": { "code_blocks": false },
+    // Numbered rules run on across sections, as in unslop.
+    "MD029": false,
+    // Skill bodies can start without a heading.
+    "MD041": false
+  }
+}

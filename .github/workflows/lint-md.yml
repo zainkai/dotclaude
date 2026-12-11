@@ -1,0 +1,8 @@
+name: lint-md
+on: [push, pull_request]
+jobs:
+  lint-md:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/lint-md

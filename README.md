@@ -40,6 +40,10 @@ The `if` also matches commands Claude Code can't parse, such as heredocs, `$(...
 
 `scripts/base-branch` prints the branch a repo merges into. Set it once per repo with `git config claude.base <remote>/<branch>`. `scripts/branch-pr` prints the current branch's PR in that base's repo.
 
+## Markdown lint
+
+`scripts/lint-md` runs markdownlint-cli2 on the tracked `.md` files, with the rules in `.markdownlint-cli2.jsonc`. Pass `--fix` to fix what it can. GitHub runs it on every push and pull request.
+
 ## Status line
 
 `scripts/statusline` shows the model, git branch, share of the context window used, lines added and removed, and the session's total cost, such as `Opus 5.5 | main | 42% ctx | +120 -34 | $0.42`. It needs `jq`. Add to `~/.claude/settings.json`:

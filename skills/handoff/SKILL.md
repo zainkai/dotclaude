@@ -40,6 +40,7 @@ PR (if one exists):
 ## Implementation steps
 
 Split every ticket into small code steps the user can review one at a time. List only the ticket's own code work (code, tests, config, templates). Code changes asked for in PR comments go under "Review fixes". PR replies, deploys, manual QA and other chores go under "Next steps". Each step should:
+
 - do one thing, and leave the code building and tests passing
 - touch a small set of files, so the diff takes a few minutes to read
 - say what "done" means: the tests to run or the behavior to check
