@@ -1,6 +1,6 @@
 ---
 name: go-verify
-description: Checks a Go change by running format, build, vet, staticcheck and race-enabled tests, then checks it against the coding standards. Reports; doesn't fix. Use when asked to verify Go code, and on your own after writing Go code, before you commit or stop for review.
+description: Checks a Go change by running format, build, vet, staticcheck and race-enabled tests, then checks it against the coding standards. Reports; doesn't fix. Use when asked to verify Go code, and on your own before you push Go code.
 argument-hint: "[commit, branch or path to verify; default: this branch vs its base]"
 model: sonnet
 context: fork

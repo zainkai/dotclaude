@@ -46,7 +46,7 @@ If the working tree had changes before step 6, tell me first: the review will in
 ## Review
 
 1. Find the step marked `(I'm driving ...)`. Review the diff from its sha plus uncommitted changes, and read every changed file in full.
-2. Run the checks you'd run on your own code before you hand it over: the steps in `~/.claude/skills/handoff/steps.md` up to the handoff update, `~/.claude/rules/coding-guidelines.md`, the project's standards and instructions, and every verify skill they require before a commit (such as `go-verify`). Also check:
+2. Run the checks you'd run on your own code before you hand it over: the steps in `~/.claude/skills/handoff/steps.md` up to the handoff update, `~/.claude/rules/coding-guidelines.md`, and the project's standards and instructions. Don't run the verify skills. Also check:
    - every bullet from Start is done, and nothing beyond the step's scope;
    - no `TODO(me):` is left;
    - the tests cover each behavior, and fail when the code is broken;

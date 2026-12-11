@@ -47,4 +47,4 @@ For tasks with several steps, state a short plan, each step with its check:
 2. [Step] → verify: [check]
 ```
 
-After you write Go code, run the `go-verify` skill before you commit or tell me the work is done. Fix what it finds and run it again until its verdict is verified.
+Run the `go-verify` skill before you push Go code. Don't run it before a commit or at the end of a step unless I ask. Fix what it finds and run it again until its verdict is verified.
