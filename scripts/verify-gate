@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
-# Records which verify skills have passed on the current changes, and blocks
-# git commit until they have.
+# Records which verify skills have passed on the branch's changes, and blocks
+# git push until they have.
 #
-#   verify-gate stamp <skill>   record that <skill> passed on the current changes
+#   verify-gate stamp <skill>   record that <skill> passed on the branch's changes
 #   verify-gate check <skill>   PreToolUse hook: exit 2 if <skill> hasn't passed on them
 #
+# The branch's changes are the files that differ between the working tree and
+# the merge base with scripts/base-branch, committed or not. So a pass recorded
+# before a commit still counts at push, as long as no file changed since.
 # go-verify covers .go files. Any other skill covers every changed file except
 # Markdown, so notes and handoff files don't count.
 set -euo pipefail
@@ -14,22 +17,24 @@ skill=${2:?usage: verify-gate stamp|check <skill>}
 
 if [ "$mode" = check ]; then
 	input=$(cat)
-	# The hook's "if: Bash(git commit*)" also fires on commands it can't parse
-	# (heredocs, $(...), ${...}, export), so check for git commit here.
+	# The hook's "if: Bash(git push*)" also fires on commands it can't parse
+	# (heredocs, $(...), ${...}, export), so check for git push here.
 	cmd=$(jq -r '.tool_input.command // empty' <<<"$input")
-	grep -Eq '(^|[^[:alnum:]_-])git([[:space:]][^;&|]*)?[[:space:]]commit([[:space:]]|$)' <<<"$cmd" || exit 0
+	grep -Eq '(^|[^[:alnum:]_-])git([[:space:]][^;&|]*)?[[:space:]]push([[:space:]]|$)' <<<"$cmd" || exit 0
 	cwd=$(jq -r '.cwd // empty' <<<"$input")
 	[ -n "$cwd" ] && cd "$cwd"
 fi
 git rev-parse --git-dir >/dev/null 2>&1 || exit 0
 cd "$(git rev-parse --show-toplevel)"
+base=$("$(dirname "$0")/base-branch" 2>/dev/null) || exit 0
+base=$(git merge-base HEAD "$base") || exit 0
 
 case $skill in
 go-verify) specs=('*.go') ;;
 *) specs=('.' ':(exclude)*.md') ;;
 esac
 
-files=$({ git diff HEAD --name-only -- "${specs[@]}"; git ls-files --others --exclude-standard -- "${specs[@]}"; } | sort -u)
+files=$({ git diff "$base" --name-only -- "${specs[@]}"; git ls-files --others --exclude-standard -- "${specs[@]}"; } | sort -u)
 hash=$(while read -r f; do
 	[ -z "$f" ] && continue
 	if [ -e "$f" ]; then echo "$f $(git hash-object "$f")"; else echo "$f deleted"; fi
@@ -40,15 +45,15 @@ case $mode in
 stamp)
 	mkdir -p "$(dirname "$stamp")"
 	echo "$hash" >"$stamp"
-	echo "verify-gate: recorded a $skill pass on the current changes"
+	echo "verify-gate: recorded a $skill pass on the branch's changes"
 	;;
 check)
 	[ -z "$files" ] && exit 0
 	[ "$(cat "$stamp" 2>/dev/null)" = "$hash" ] && exit 0
 	cat >&2 <<MSG
-Blocked: the $skill skill hasn't passed on these changes. Run it and fix what it
-finds; it records a pass with \`~/.claude/scripts/verify-gate stamp $skill\`. If the
-user has told you to commit without it, run that command yourself first.
+Blocked: the $skill skill hasn't passed on this branch's changes. Run it and fix
+what it finds; it records a pass with \`~/.claude/scripts/verify-gate stamp $skill\`.
+If the user has told you to push without it, run that command yourself first.
 MSG
 	exit 2
 	;;

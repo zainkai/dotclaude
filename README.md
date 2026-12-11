@@ -22,21 +22,21 @@ My Claude Code setup. The layout matches `~/.claude`.
 
 `references/` (Google's Go guide, fetched from google/styleguide) are gitignored.
 
-## Commit gate
+## Push gate
 
-`scripts/verify-gate` blocks Claude's `git commit` until a verify skill has passed on the current changes. Each skill records its pass when it ends; any later edit needs a new pass. Add the hook to `~/.claude/settings.json`, and add one with `bitly-verify` to the bitly repo's `.claude/settings.local.json`:
+`scripts/verify-gate` blocks Claude's `git push` until a verify skill has passed on the branch's changes: every file that differs from the merge base with `scripts/base-branch`, committed or not. Each skill records its pass when it ends; any later edit needs a new pass. Add the hook to `~/.claude/settings.json`, and add one with `bitly-verify` to the bitly repo's `.claude/settings.local.json`:
 
 ```json
 "hooks": {
   "PreToolUse": [{
     "matcher": "Bash",
-    "hooks": [{"type": "command", "if": "Bash(git commit*)",
+    "hooks": [{"type": "command", "if": "Bash(git push*)",
                "command": "$HOME/.claude/scripts/verify-gate check go-verify"}]
   }]
 }
 ```
 
-The `if` also matches commands Claude Code can't parse, such as heredocs, `$(...)`, `${...}` and `export`. The script skips any command without `git commit`.
+The `if` also matches commands Claude Code can't parse, such as heredocs, `$(...)`, `${...}` and `export`. The script skips any command without `git push`.
 
 `scripts/base-branch` prints the branch a repo merges into. Set it once per repo with `git config claude.base <remote>/<branch>`. `scripts/branch-pr` prints the current branch's PR in that base's repo.
 
