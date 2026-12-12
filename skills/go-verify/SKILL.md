@@ -25,9 +25,11 @@ staticcheck <packages>          # skip if not installed, and say so
 go test -race -count=1 <packages>
 ```
 
-A test that needs a service you can't reach is **not run**, not a pass. A changed behavior with no test is a finding.
+A test that needs a service you can't reach is **not run**, not a pass. If a test fails, run it again at the base in a temporary worktree, then remove the worktree. If it fails the same way there, list it as pre-existing; it doesn't change the verdict. A changed behavior with no test is a finding.
 
 ## 2. Check the standards
+
+Always run this step. A report without it is incomplete.
 
 Use the project's standards first, then `~/.claude/rules/go.md`. Cite the rule and `file:line`. Skip what the tools already caught.
 

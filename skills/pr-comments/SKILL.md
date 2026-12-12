@@ -34,16 +34,26 @@ If the arguments name a reviewer, keep only their comments. Check the handoff fi
 
 For each comment, in order:
 
-1. Quote it in full, with its link. Then explain it in plain words: what the reviewer thinks is wrong and in which case.
+1. Quote it in full, with its link. Then explain it in plain words, in two or three sentences: what the code does today, what the reviewer thinks is wrong and in which case, and what they want changed.
 2. Read the code it points at. Check whether the claim holds; say so if it doesn't.
-3. Give the options, each with pros, cons, a rough line count and any precedent in the code (`file:line`). Include "no code change, reply only" when it fits.
+3. Give the options, each with pros, cons, a rough line count and any precedent in the code (`file:line`). Include "no code change, reply only" when it fits. Always include "skip", which means no code change and no reply. Note each skip in the handoff file.
 4. **Stop** and wait for the user's choice. Don't edit code before they choose.
 5. Add the fix to the handoff file's **Review fixes**, make it, then finish it as `~/.claude/skills/handoff/steps.md` says.
-6. Draft a reply: what changed and where, or why nothing did. Run `unslop` on it and show it. Post it only if the user asks, as a reply in the thread:
-   `gh api -X POST "repos/$O/$R/pulls/$N/comments/<comment id>/replies" -f body=@<file>`
-7. Move to the next comment when the user says so, for example "I posted it, next".
+6. Draft a reply as the user would write it: one or two short sentences in the first person, naming what changed ("Renamed to `X`") or why nothing did. No code snippets or `file:line` lists. Don't state reasons, decisions, approvals or ticket text the user didn't give. Run `unslop` on it and show it.
+7. When the user approves the fix, stage it and save its reply under the handoff file's **Next steps**, with the comment's link. Then go to the next comment.
 
 Never resolve a thread unless the user asks.
+
+## Finish
+
+When the comments are done, or the user says to wrap up:
+
+1. Commit the fixes as a new commit. Never amend. Ask whether the user wants one commit or one per comment.
+2. Run `go-verify`, then `bitly-verify` in the bitly repo. Push once both pass.
+3. Post the saved replies, each as a reply in its thread:
+   `gh api -X POST "repos/$O/$R/pulls/$N/comments/<comment id>/replies" -f body=@<file>`
+   Post a reply that names a commit only after that commit is pushed. Then add the thumbs-ups below.
+4. Offer to run `bitly-pr-description`, Manual QA included.
 
 ## Thumbs-up addressed comments
 
