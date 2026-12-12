@@ -1,5 +1,6 @@
 # Bitly-internal skills and rules: kept here, never pushed (this repo is public)
 skills/bitly-*/
+skills/chunk-review/
 rules/bitly-*
 references/
 projects/
