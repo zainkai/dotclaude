@@ -2,6 +2,7 @@
 name: run-local
 description: Loads code changes into the project's services on this machine with the project's own run command. Use when the user asks to run, restart or update local services.
 argument-hint: "[service names]"
+model: sonnet
 ---
 
 # Run services locally

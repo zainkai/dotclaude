@@ -2,6 +2,7 @@
 name: pr-description
 description: Writes or updates the PR description from the current branch in the repo's PR template, with Manual QA from manual-qa. Use when opening a PR or when asked to update a PR description.
 argument-hint: "[notes for the description]"
+model: sonnet
 ---
 
 # PR description
