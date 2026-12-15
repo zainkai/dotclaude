@@ -111,6 +111,58 @@ Save the plan, show it to the user in full, and **stop**. Don't start a service,
 
 If the plan runs on a server you can't reach, say so and stop.
 
+Keep a plain-text transcript in `manual_qa_<ticket>_transcript.txt` beside the plan (`manual_qa_transcript.txt` without a ticket). Start it fresh on each run, and never commit it. Add to it after each step, not at the end. Write it in this shape:
+
+```text
+Setup
+
+Test data:
+$ curl -X POST "$API/<create path>" -d '{"name":"qa",…}'
+{"id":"<id>","login":"<login>",…}
+
+# <why you ran something the plan doesn't have, e.g. a limit override>
+$ curl -X PUT "$API/<path>" -d '{"role":"admin"}'
+ HTTP 204
+
+Exports and helpers (saved in /tmp/<ticket>_env.sh on the host):
+export ACCOUNT="<id>"
+# + <helpers> exactly as in the plan
+
+Happy path 1: <the plan's step title>
+
+$ <command as run>
+HTTP 200
+{
+  "<field>": "<value>"
+}
+<check>:  <value>
+✅ Pass.
+
+Happy path 2: <title>
+
+$ curl -X POST "$API/<path>"                # <what this stands in for>
+{"message":"ACCEPTED"} HTTP 202
+  status=pending
+  status=active
+
+== events
+{"action":"<action>"}
+== <dependency> calls
+POST /<path>   200
+❌ Fail. <field> was <actual>, expected <expected>.
+
+Happy path 3: <title>
+
+⚠️ Not run, because <reason>.
+
+Summary: <one or two lines>.
+```
+
+Rules for the transcript:
+- Show the bodies a step checks in full, pretty-printed. Shorten long bodies it doesn't check with `…`.
+- A `# ` line explains anything off-plan: a log line that matters, a rerun, a step fix, a workaround.
+- Redact tokens and passwords.
+
 1. Setup: start the plan's services with `run-local` (or the project's own run skill). Create the test data the plan describes, and write the real values into the env vars section.
 2. Run each step in order, as written, and compare the output with every line of **Expected result**:
    - all match: passed;
@@ -127,5 +179,6 @@ If the plan runs on a server you can't reach, say so and stop.
 - **Didn't work:** each failed step, marked **FAILED**, with the command, each value that differed (expected and actual), and whether the code or the step is at fault.
 - **Not run:** each step skipped and why, and any test left out of the plan.
 - **Step fixes:** each step you changed, and why.
+- **Transcript:** the transcript file's path.
 
 Redact tokens and passwords. If the user asked to update the PR, or asked to "verify and update" and the run passed, copy the plan into the PR's Manual QA section. Otherwise offer to; don't edit the PR without a yes.
