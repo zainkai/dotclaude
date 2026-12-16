@@ -1,12 +1,12 @@
 ---
 name: handoff
-description: Writes or updates the handoff_<ticket>.md file with the branch, PR and conversation context, so a fresh agent can pick up the work cold. Use when Jira ticket work has no handoff file yet, or when the user asks for a handoff.
+description: Writes or updates the .claude/<ticket>/handoff.md file with the branch, PR and conversation context, so a fresh agent can pick up the work cold. Use when Jira ticket work has no handoff file yet, or when the user asks for a handoff.
 argument-hint: "[optional notes or focus for the next agent]"
 allowed-tools: Bash(~/.claude/scripts/base-branch), Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash(git merge-base:*), Bash(git rev-parse:*), Bash(git branch:*), Bash(gh pr view:*), Read, Write
 ---
 # Handoff
 
-Write `handoff_<ticket>.md` at the repo root, named as `~/.claude/rules/handoff.md` says: a self-contained briefing for a new Claude Code agent that has **zero** context on this branch. The reader can run git and read code. Don't restate what it can trivially derive (the full diff). Do capture what lives only in this conversation or in your head: intent, decisions, dead ends, gotchas, and what's left.
+Write `.claude/<ticket>/handoff.md`, named as `~/.claude/rules/handoff.md` says: a self-contained briefing for a new Claude Code agent that has **zero** context on this branch. The reader can run git and read code. Don't restate what it can trivially derive (the full diff). Do capture what lives only in this conversation or in your head: intent, decisions, dead ends, gotchas, and what's left.
 
 Extra notes from the user (fold these in and give them priority): $ARGUMENTS
 
@@ -30,11 +30,11 @@ PR (if one exists):
 
 ## Steps
 
-1. Use the snapshot above. Read the changed files and any untracked plan/notes docs at the repo root (e.g. `*_plan.md`, `*_qa.md`) that relate to this branch. Pull the Jira ticket if the Atlassian tools are available.
+1. Use the snapshot above. Read the changed files and any plan/notes docs in the ticket folder (e.g. `manual_qa.md`) that relate to this branch. Pull the Jira ticket if the Atlassian tools are available.
 2. Mine the current conversation for anything not in git: decisions and why, approaches tried and rejected, open review comments, user preferences given for this work, blockers, and the next concrete step.
-3. If `handoff_<ticket>.md` already exists, read it first and update it rather than blindly overwriting. Drop anything stale.
+3. If the handoff file already exists, read it first and update it rather than blindly overwriting. Drop anything stale.
 4. Break the ticket into implementation steps, and each PR comment you'll fix into review fixes (see below). If the file already has steps, keep them, tick off finished ones, and add or split steps as new work turns up.
-5. Write `handoff_<ticket>.md` using the template below. Use file paths with line numbers (`path/to/file.go:123`) so the next agent can jump straight there. Keep it tight. Aim for something readable in two minutes. Omit empty sections.
+5. Write the handoff file using the template below. Use file paths with line numbers (`path/to/file.go:123`) so the next agent can jump straight there. Keep it tight. Aim for something readable in two minutes. Omit empty sections.
 6. Tell the user where it is and name the next unchecked step.
 
 ## Implementation steps

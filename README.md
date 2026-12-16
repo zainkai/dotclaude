@@ -15,6 +15,7 @@ My Claude Code setup. The layout matches `~/.claude`.
 | `skills/wait-what/` | only when I type `/wait-what` | `~/.claude/skills/wait-what` |
 | `skills/let-me-take-the-wheel/` | only when I type `/let-me-take-the-wheel` | `~/.claude/skills/let-me-take-the-wheel` |
 | `skills/mine-chats/` | only when I type `/mine-chats` | `~/.claude/skills/mine-chats` |
+| `skills/organize-tickets/` | only when I type `/organize-tickets` | `~/.claude/skills/organize-tickets` |
 | `skills/manual-qa/`, `skills/run-local/`, `skills/pr-description/` | on demand, or by Claude | not linked: I use Bitly versions; copy or link to use |
 | `skills/sync-branch/` | only when I type `/sync-branch` | not linked: I use a Bitly version; copy or link to use |
 | `references/google-go/` | read by Claude when `go.md` points there | none |
@@ -65,4 +66,5 @@ ln -s $R/skills/pr-comments ~/.claude/skills/pr-comments
 ln -s $R/skills/wait-what ~/.claude/skills/wait-what
 ln -s $R/skills/let-me-take-the-wheel ~/.claude/skills/let-me-take-the-wheel
 ln -s $R/skills/mine-chats ~/.claude/skills/mine-chats
+ln -s $R/skills/organize-tickets ~/.claude/skills/organize-tickets
 ```

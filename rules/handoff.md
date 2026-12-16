@@ -1,8 +1,8 @@
-# Handoff file (`handoff_<ticket>.md` at repo root)
+# Handoff file (`.claude/<ticket>/handoff.md` at repo root)
 
-The file is named after the Jira ticket: key lowercased, hyphen → underscore (`SQ-5002` → `handoff_sq_5002.md`). Take the key from my message or the branch name, and drop part suffixes (`kturk/sq-5002-3-...` → `SQ-5002`). Without a ticket, use `handoff.md`.
+Each ticket's files (handoff, manual QA plan, transcripts, notes) live in one folder named after the Jira ticket: key lowercased, hyphen → underscore (`SQ-5002` → `.claude/sq_5002/`). Take the key from my message or the branch name, and drop part suffixes (`kturk/sq-5002-3-...` → `SQ-5002`). Without a ticket, use `.claude/notes/`. The handoff file is `handoff.md` in that folder. Put any other file you write for the ticket there too, not at the repo root.
 
-**Before starting any work:** check whether the handoff file for the current ticket exists at the repo root (also glance at other `handoff_*.md` files if the ticket is unclear).
+**Before starting any work:** check whether the handoff file for the current ticket exists (also glance at other `.claude/*/handoff.md` files if the ticket is unclear).
 
 - If it exists, read it first and treat it as the context for the current work.
 - If its **Branch** doesn't match the current branch, it belongs to other work. Tell me, and don't act on it until I confirm.
@@ -17,7 +17,7 @@ The file is named after the Jira ticket: key lowercased, hyphen → underscore (
 - review feedback arrives or is addressed
 - the next steps change
 
-Keep edits small and remove anything stale. Never commit any `handoff*.md` file.
+Keep edits small and remove anything stale. Never commit anything in a ticket folder.
 
 ## Working through steps
 

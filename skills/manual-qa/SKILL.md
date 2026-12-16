@@ -23,7 +23,7 @@ Working tree:
 PR (if one exists):
 !`~/.claude/scripts/branch-pr number,url,body`
 
-The plan lives in `manual_qa_<ticket>.md` at the repo root (ticket named as for the handoff file, e.g. `manual_qa_abc_123.md`; `manual_qa.md` without one). Never commit it.
+The plan lives in `manual_qa.md` in the ticket folder, beside the handoff file (e.g. `.claude/abc_123/manual_qa.md`; see `~/.claude/rules/handoff.md`). Never commit it.
 
 If `$ARGUMENTS` is `run` and the plan exists, go to step 2. Otherwise start at step 1.
 
@@ -111,7 +111,7 @@ Save the plan, show it to the user in full, and **stop**. Don't start a service,
 
 If the plan runs on a server you can't reach, say so and stop.
 
-Keep a Markdown transcript in `manual_qa_<ticket>_transcript.md` beside the plan (`manual_qa_transcript.md` without a ticket). Start it fresh on each run, and never commit it. Add to it after each step, not at the end.
+Keep a Markdown transcript in `manual_qa_transcript.md` beside the plan. Start it fresh on each run, and never commit it. Add to it after each step, not at the end.
 
 The transcript matches the QA section line by line. Copy the plan's QA section (or the PR's, if the user gave you that) word for word: the same headings, numbered steps, checklist items, commands, prose and **Expected result** blocks, in the same order. Add only the following:
 - A header: the PR or ticket, the host, the date, the deployed commit, the line "Under each expected response is the **Actual result** from this run, then PASS/FAIL. Tokens are redacted.", and an overall line with counts per section, e.g. `**Overall: Setup 3/3 PASS, Happy path 5/5 PASS, Sad path 1/2 PASS, 1 FAIL.**`
