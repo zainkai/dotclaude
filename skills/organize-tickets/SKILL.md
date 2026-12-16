@@ -6,7 +6,7 @@ allowed-tools: Bash(git rev-parse:*), Bash(git status:*), Bash(ls:*), Bash(mkdir
 ---
 # Ticket files
 
-Each ticket's working files live in `000_claude/<ticket>/` at the repo root, as `~/.claude/rules/handoff.md` says. `<ticket>` is the Jira key lowercased, hyphen → underscore (`SQ-5055` → `sq_5055`).
+Each ticket's working files live in `000_claude/<ticket>/` at the repo root, as `~/.claude/rules/handoff.md` says. `<ticket>` is the Jira key in lower case, with an underscore for the hyphen (`SQ-5055` → `sq_5055`).
 
 Work from the repo root (`git rev-parse --show-toplevel`).
 

@@ -19,7 +19,7 @@ On the changed packages and the packages that import them:
 
 ```sh
 goimports -l <changed files>
-go build ./...
+go build <packages>
 go vet <packages>
 staticcheck <packages>          # skip if not installed, and say so
 go test -race -count=1 <packages>
@@ -29,7 +29,7 @@ A test that needs a service you can't reach is **not run**, not a pass. If a tes
 
 ## 2. Check the standards
 
-Always run this step. A report without it is incomplete.
+Always run this step.
 
 Use the project's standards first, then `~/.claude/rules/go.md`. Cite the rule and `file:line`. Skip what the tools already caught.
 

@@ -23,7 +23,7 @@ Working tree:
 PR (if one exists):
 !`~/.claude/scripts/branch-pr number,url,body`
 
-The plan lives in `manual_qa.md` in the ticket folder, beside the handoff file (e.g. `.claude/abc_123/manual_qa.md`; see `~/.claude/rules/handoff.md`). Never commit it.
+The plan lives in `manual_qa.md` in the ticket folder, beside the handoff file (see `~/.claude/rules/handoff.md`). Never commit it.
 
 If `$ARGUMENTS` is `run` and the plan exists, go to step 2. Otherwise start at step 1.
 
@@ -91,7 +91,7 @@ curl -s "$API/<path>?..."
 Rules:
 
 - Keep the template's shape. No checkboxes, numbers, pass/fail functions or Cleanup section. The plan goes in the PR's Manual QA section as is.
-- Never tell the tester to run unit tests or other code checks (`go test`, `pytest`, lint): CI runs them, and manual QA covers only what a person checks against running services.
+- Never tell the tester to run unit tests or other code checks (`go test`, `pytest`, lint). CI runs them, and manual QA covers only what a person checks against running services.
 - Start every service the plan needs with one call of the project's run command, not one call per service.
 - The env vars section holds only variables. Service URLs go there, not in the steps.
 - Put a call that more than one test uses in Helpers, with a one-line comment giving its arguments. Keep calls used by one test inline.
@@ -100,7 +100,7 @@ Rules:
 - Every **Expected result** gives status codes and exact values, so pass or fail needs no judgment. A dev database holds other data, so describe a list by what it holds ("holds the new item"), not as an exact list like `[]`.
 - A step that changes state leaves nothing active behind, or a later step undoes it.
 - Send the fields a create call needs; read the handler and DB code for defaults.
-- Never tell the tester to run a Claude skill: describe the test data in plain words. When you run the plan, create it with the project's tools, and create everything up front, since adding data later can hit limits.
+- Never tell the tester to run a Claude skill. Describe the test data in plain words. When you run the plan, create it with the project's tools, and create everything up front, since adding data later can hit limits.
 - Events or queue messages: record them to a file, clear it at the start of each test, and filter by the test's user, so a retry of an earlier message doesn't change the count. Check retries with the queue's own counters: save the count before, print the difference after. Put a test that leaves a message retrying last.
 - Prefer API calls over log greps. If a test must grep a log, check first with `pgrep -af <service>` which process logs where: a local run may sit beside a supervised copy.
 - Leave out a test that needs a browser, a settings change, a service restart or prod data, and tell the user why. Ask before planning a settings change or restart.
@@ -144,14 +144,13 @@ HTTP 200
 - A `# ` line inside the block explains anything off-plan: a rerun, a step fix, a workaround, a log line that matters.
 - If a step ran more than once, show the run that counts, and mention the others in the verdict line.
 - No other sections: no raw log dumps, pause/resume notes or separate summary table. Keep anything else (test data creation, full logs) out of the transcript, or in a separate file.
-- Redact tokens and passwords.
 
 1. Setup: start the plan's services with `run-local` (or the project's own run skill). Create the test data the plan describes, and write the real values into the env vars section.
 2. Run each step in order, as written, and compare the output with every line of **Expected result**:
    - all match: passed;
    - any differs: failed; keep the command, the expected value and the actual output;
    - can't run (service down, missing data): **not run**, with the reason.
-3. If a step itself is wrong (a bad port, path or field name), fix it, run it again and note the fix. Never change an **Expected result** to match the output, and never change code: a code bug is a failure to report.
+3. If a step itself is wrong (a bad port, path or field name), fix it, run it again and note the fix. Never change an **Expected result** to match the output, and never change code. Report a code bug as a failure.
 4. Check that nothing the steps created is still active.
 5. Stop the services and background shells you started, as `run-local` says.
 
@@ -162,6 +161,6 @@ HTTP 200
 - **Didn't work:** each failed step, marked **FAILED**, with the command, each value that differed (expected and actual), and whether the code or the step is at fault.
 - **Not run:** each step skipped and why, and any test left out of the plan.
 - **Step fixes:** each step you changed, and why.
-- **Transcript:** the transcript file's path. It follows the QA section line by line, with each actual result under its expected response.
+- **Transcript:** the transcript file's path.
 
 Redact tokens and passwords. If the user asked to update the PR, or asked to "verify and update" and the run passed, copy the plan into the PR's Manual QA section. Otherwise offer to; don't edit the PR without a yes.

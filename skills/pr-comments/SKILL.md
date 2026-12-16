@@ -49,11 +49,11 @@ Never resolve a thread unless the user asks.
 When the comments are done, or the user says to wrap up:
 
 1. Commit the fixes as a new commit. Never amend. Ask whether the user wants one commit or one per comment.
-2. Run `go-verify`, then `bitly-verify` in the bitly repo. Push once both pass.
+2. Run the verify skills the project requires before a push. Push once they pass.
 3. Post the saved replies, each as a reply in its thread:
    `gh api -X POST "repos/$O/$R/pulls/$N/comments/<comment id>/replies" -f body=@<file>`
    Post a reply that names a commit only after that commit is pushed. Then add the thumbs-ups below.
-4. Offer to run `bitly-pr-description`, Manual QA included.
+4. Offer to run `pr-description`, or the project's own, Manual QA included.
 
 ## Thumbs-up addressed comments
 
