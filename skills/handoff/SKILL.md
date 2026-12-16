@@ -1,12 +1,12 @@
 ---
 name: handoff
-description: Writes or updates the .claude/<ticket>/handoff.md file with the branch, PR and conversation context, so a fresh agent can pick up the work cold. Use when Jira ticket work has no handoff file yet, or when the user asks for a handoff.
+description: Writes or updates the 000_claude/<ticket>/handoff.md file with the branch, PR and conversation context, so a fresh agent can pick up the work cold. Use when Jira ticket work has no handoff file yet, or when the user asks for a handoff.
 argument-hint: "[optional notes or focus for the next agent]"
 allowed-tools: Bash(~/.claude/scripts/base-branch), Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash(git merge-base:*), Bash(git rev-parse:*), Bash(git branch:*), Bash(gh pr view:*), Read, Write
 ---
 # Handoff
 
-Write `.claude/<ticket>/handoff.md`, named as `~/.claude/rules/handoff.md` says: a self-contained briefing for a new Claude Code agent that has **zero** context on this branch. The reader can run git and read code. Don't restate what it can trivially derive (the full diff). Do capture what lives only in this conversation or in your head: intent, decisions, dead ends, gotchas, and what's left.
+Write `000_claude/<ticket>/handoff.md`, named as `~/.claude/rules/handoff.md` says: a self-contained briefing for a new Claude Code agent that has **zero** context on this branch. The reader can run git and read code. Don't restate what it can trivially derive (the full diff). Do capture what lives only in this conversation or in your head: intent, decisions, dead ends, gotchas, and what's left.
 
 Extra notes from the user (fold these in and give them priority): $ARGUMENTS
 

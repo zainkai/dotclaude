@@ -1,8 +1,8 @@
-# Handoff file (`.claude/<ticket>/handoff.md` at repo root)
+# Handoff file (`000_claude/<ticket>/handoff.md` at repo root)
 
-Each ticket's files (handoff, manual QA plan, transcripts, notes) live in one folder named after the Jira ticket: key lowercased, hyphen → underscore (`SQ-5002` → `.claude/sq_5002/`). Take the key from my message or the branch name, and drop part suffixes (`kturk/sq-5002-3-...` → `SQ-5002`). Without a ticket, use `.claude/notes/`. The handoff file is `handoff.md` in that folder. Put any other file you write for the ticket there too, not at the repo root.
+Each ticket's files (handoff, manual QA plan, transcripts, notes) live in one folder named after the Jira ticket: key lowercased, hyphen → underscore (`SQ-5002` → `000_claude/sq_5002/`). Take the key from my message or the branch name, and drop part suffixes (`kturk/sq-5002-3-...` → `SQ-5002`). Without a ticket, use `000_claude/notes/`. The handoff file is `handoff.md` in that folder. Put any other file you write for the ticket there too, not at the repo root.
 
-**Before starting any work:** check whether the handoff file for the current ticket exists (also glance at other `.claude/*/handoff.md` files if the ticket is unclear).
+**Before starting any work:** check whether the handoff file for the current ticket exists (also glance at other `000_claude/*/handoff.md` files if the ticket is unclear).
 
 - If it exists, read it first and treat it as the context for the current work.
 - If its **Branch** doesn't match the current branch, it belongs to other work. Tell me, and don't act on it until I confirm.
