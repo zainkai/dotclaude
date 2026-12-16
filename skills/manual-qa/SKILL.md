@@ -111,56 +111,39 @@ Save the plan, show it to the user in full, and **stop**. Don't start a service,
 
 If the plan runs on a server you can't reach, say so and stop.
 
-Keep a plain-text transcript in `manual_qa_<ticket>_transcript.txt` beside the plan (`manual_qa_transcript.txt` without a ticket). Start it fresh on each run, and never commit it. Add to it after each step, not at the end. Write it in this shape:
+Keep a Markdown transcript in `manual_qa_<ticket>_transcript.md` beside the plan (`manual_qa_transcript.md` without a ticket). Start it fresh on each run, and never commit it. Add to it after each step, not at the end.
 
-```text
-Setup
+The transcript matches the QA section line by line. Copy the plan's QA section (or the PR's, if the user gave you that) word for word: the same headings, numbered steps, checklist items, commands, prose and **Expected result** blocks, in the same order. Add only the following:
+- A header: the PR or ticket, the host, the date, the deployed commit, the line "Under each expected response is the **Actual result** from this run, then PASS/FAIL. Tokens are redacted.", and an overall line with counts per section, e.g. `**Overall: Setup 3/3 PASS, Happy path 5/5 PASS, Sad path 1/2 PASS, 1 FAIL.**`
+- In the env vars block, real values in place of the placeholders. Replace a token with `<redacted: token for <user>>`. A short line under the block says where the test data came from (e.g. existing accounts, and why).
+- After each numbered Setup step, an indented `**Actual result:** <what you saw> **✅ PASS**` line.
+- Under every **Expected result** (or `Expect:`), an **Actual result** block, then the verdict:
 
-Test data:
-$ curl -X POST "$API/<create path>" -d '{"name":"qa",…}'
-{"id":"<id>","login":"<login>",…}
+````markdown
+- [x] <step title, word for word>
+```bash
+<commands, word for word>
+```
+Expected response: <word for word, with its example body>
 
-# <why you ran something the plan doesn't have, e.g. a limit override>
-$ curl -X PUT "$API/<path>" -d '{"role":"admin"}'
- HTTP 204
-
-Exports and helpers (saved in /tmp/<ticket>_env.sh on the host):
-export ACCOUNT="<id>"
-# + <helpers> exactly as in the plan
-
-Happy path 1: <the plan's step title>
-
-$ <command as run>
+**Actual result** (<test data used>, <time, e.g. 22:21Z>):
+```
+$ <command as run, when the step has more than one>
 HTTP 200
 {
   "<field>": "<value>"
 }
-<check>:  <value>
-✅ Pass.
-
-Happy path 2: <title>
-
-$ curl -X POST "$API/<path>"                # <what this stands in for>
-{"message":"ACCEPTED"} HTTP 202
-  status=pending
-  status=active
-
-== events
-{"action":"<action>"}
-== <dependency> calls
-POST /<path>   200
-❌ Fail. <field> was <actual>, expected <expected>.
-
-Happy path 3: <title>
-
-⚠️ Not run, because <reason>.
-
-Summary: <one or two lines>.
 ```
+**✅ PASS**: <one line tying the output to each expected point>.
+````
 
-Rules for the transcript:
-- Show the bodies a step checks in full, pretty-printed. Shorten long bodies it doesn't check with `…`.
-- A `# ` line explains anything off-plan: a log line that matters, a rerun, a step fix, a workaround.
+- A step with stages (e.g. before and after a manual action) gets an **Actual result** block under each stage's expected response, and an `**Actual result:**` line for the manual action itself (who did it, when).
+- Tick a checklist item (`- [x]`) once it has run, pass or fail. Leave `- [ ]` for a step not run.
+- Verdicts: `**✅ PASS**: …`, `**❌ FAIL**: <field> was <actual>, expected <expected>.`, `**⚠️ Not run**: <reason>.` A pass that needed a retry or has a caveat is `**✅ PASS, with a note**: …`, saying what happened and why.
+- Show the bodies a step checks in full, pretty-printed, and the real HTTP status. Shorten long bodies it doesn't check with `…`. Include supporting checks (a direct upstream call, a log grep, a `diff`) in the same block under a `# ` comment.
+- A `# ` line inside the block explains anything off-plan: a rerun, a step fix, a workaround, a log line that matters.
+- If a step ran more than once, show the run that counts, and mention the others in the verdict line.
+- No other sections: no raw log dumps, pause/resume notes or separate summary table. Keep anything else (test data creation, full logs) out of the transcript, or in a separate file.
 - Redact tokens and passwords.
 
 1. Setup: start the plan's services with `run-local` (or the project's own run skill). Create the test data the plan describes, and write the real values into the env vars section.
@@ -179,6 +162,6 @@ Rules for the transcript:
 - **Didn't work:** each failed step, marked **FAILED**, with the command, each value that differed (expected and actual), and whether the code or the step is at fault.
 - **Not run:** each step skipped and why, and any test left out of the plan.
 - **Step fixes:** each step you changed, and why.
-- **Transcript:** the transcript file's path.
+- **Transcript:** the transcript file's path. It follows the QA section line by line, with each actual result under its expected response.
 
 Redact tokens and passwords. If the user asked to update the PR, or asked to "verify and update" and the run passed, copy the plan into the PR's Manual QA section. Otherwise offer to; don't edit the PR without a yes.
