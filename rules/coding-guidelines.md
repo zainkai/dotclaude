@@ -22,6 +22,9 @@ Write the least code that solves the problem.
 - No options or settings I didn't ask for.
 - No error handling for cases that can't happen.
 - If 200 lines could be 50, rewrite it.
+- Don't chase DRY with helpers. A few repeated lines the reader sees in place beat a helper they must jump to.
+- A method that doesn't use its receiver (`this`, `self`) should be a plain function.
+- Keep the lines that end a request (write the response, then return) in the handler, so the reader sees where each request ends. Don't hide them in a helper like `writeNotEligible(w, ...)`.
 
 Ask: would a senior engineer call this too complex? If so, simplify.
 
